@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keystone Actions — User Flow & Rive Deliverables</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --accent: #7c5cfc;
+    --accent2: #f5a623;
+    --green: #34d399;
+    --red: #f87171;
+    --text: #e8e8f0;
+    --muted: #9090a8;
+    --border: #2e2e44;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1e1040 0%, #0f0f13 60%, #0d1a2a 100%);
+    padding: 60px 40px 50px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+  .hero .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto 24px; }
+  .hero .meta { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+  .hero .meta span { background: var(--surface); padding: 4px 14px; border-radius: 20px; border: 1px solid var(--border); }
+
+  .toc {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,15,19,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  .toc a {
+    color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+    padding: 6px 14px; border-radius: 8px; transition: all .2s;
+  }
+  .toc a:hover { color: var(--text); background: var(--surface); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+  section { margin-bottom: 56px; }
+  section h2 {
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  section h3 { font-size: 1.15rem; font-weight: 600; margin: 24px 0 12px; color: var(--accent2); }
+
+  p { margin-bottom: 14px; }
+  strong { color: #fff; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card.highlight { border-left: 4px solid var(--accent); }
+  .card.warn { border-left: 4px solid var(--accent2); }
+  .card.ok { border-left: 4px solid var(--green); }
+
+  .card-label {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
+  }
+  .card-label.purple { background: rgba(124,92,252,0.2); color: var(--accent); }
+  .card-label.orange { background: rgba(245,166,35,0.2); color: var(--accent2); }
+  .card-label.green { background: rgba(52,211,153,0.2); color: var(--green); }
+  .card-label.red { background: rgba(248,113,113,0.2); color: var(--red); }
+
+  .qa { margin-bottom: 20px; }
+  .qa .q {
+    font-weight: 700; color: var(--accent2); margin-bottom: 6px;
+    font-size: 1rem;
+  }
+  .qa .q::before { content: "Q: "; color: var(--accent); }
+  .qa .a { padding-left: 20px; border-left: 2px solid var(--border); margin-left: 2px; }
+
+  /* Flow diagram — vertical  */
+  .flow-v { margin: 24px 0; }
+  .flow-v-step {
+    display: flex; align-items: stretch; gap: 16px; margin-bottom: 0;
+  }
+  .flow-v-line {
+    display: flex; flex-direction: column; align-items: center; width: 40px; flex-shrink: 0;
+  }
+  .flow-v-dot {
+    width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+    border: 3px solid var(--accent); background: var(--bg);
+  }
+  .flow-v-dot.gold { border-color: var(--accent2); }
+  .flow-v-dot.green { border-color: var(--green); background: var(--green); }
+  .flow-v-connector {
+    width: 2px; flex: 1; background: var(--border); min-height: 16px;
+  }
+  .flow-v-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    flex: 1;
+    margin-bottom: 8px;
+  }
+  .flow-v-content h4 { font-size: 0.95rem; margin-bottom: 6px; }
+  .flow-v-content p { font-size: 0.88rem; margin-bottom: 0; color: var(--muted); }
+  .flow-v-content.active { border-color: var(--accent); }
+  .flow-v-content.gold-c { border-color: var(--accent2); }
+  .flow-v-content.green-c { border-color: var(--green); }
+
+  /* Horizontal flow (compact) */
+  .flow {
+    display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+    margin: 20px 0; justify-content: center;
+  }
+  .flow-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    text-align: center;
+    min-width: 140px;
+  }
+  .flow-step.active { border-color: var(--accent); background: rgba(124,92,252,0.12); }
+  .flow-step.gold { border-color: var(--accent2); background: rgba(245,166,35,0.1); }
+  .flow-arrow { font-size: 1.4rem; color: var(--muted); padding: 0 6px; }
+
+  .tier-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 700px) { .tier-grid { grid-template-columns: 1fr; } }
+  .tier-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .tier-card h4 {
+    font-size: 1rem; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tier-badge {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px;
+  }
+  .tier-badge.t1 { background: rgba(52,211,153,0.2); color: var(--green); }
+  .tier-badge.t2 { background: rgba(245,166,35,0.2); color: var(--accent2); }
+  .tier-badge.t3 { background: rgba(124,92,252,0.2); color: var(--accent); }
+
+  /* Deliverable checklist */
+  .deliverable-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 700px) { .deliverable-grid { grid-template-columns: 1fr; } }
+  .del-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+  .del-card .del-num {
+    position: absolute; top: -10px; left: 16px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
+  .del-card h4 { font-size: 0.95rem; margin: 6px 0 8px; }
+  .del-card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+  ul { padding-left: 20px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+
+  code {
+    background: var(--surface2);
+    padding: 2px 6px; border-radius: 4px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.85em; color: var(--green);
+  }
+  pre {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--green);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  th, td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  th { background: var(--surface2); font-weight: 600; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { background: var(--surface); }
+
+  .figma-embed {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .figma-embed iframe { width: 100%; height: 500px; border: none; }
+  .figma-embed .caption {
+    font-size: 0.8rem; color: var(--muted); padding: 12px 16px;
+    text-align: center; border-top: 1px solid var(--border);
+  }
+  .figma-link {
+    display: inline-block; margin-top: 10px;
+    color: var(--accent); font-size: 0.82rem; text-decoration: none; font-weight: 600;
+  }
+  .figma-link:hover { text-decoration: underline; }
+
+  .deferred {
+    display: inline-block;
+    background: rgba(248,113,113,0.15); color: var(--red);
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px; margin-left: 6px;
+  }
+  .confirmed {
+    display: inline-block;
+    background: rgba(52,211,153,0.15); color: var(--green);
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px; margin-left: 6px;
+  }
+  .tbd {
+    display: inline-block;
+    background: rgba(245,166,35,0.15); color: var(--accent2);
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 6px; letter-spacing: 0.5px; margin-left: 6px;
+  }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  .footer {
+    text-align: center; padding: 40px; color: var(--muted); font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Keystone Actions</h1>
+  <p class="subtitle">User flow + Rive deliverables for Hichem. This is the single source of truth for how the Keystones completion & motivation feature works, what needs to be built in Rive, and how Code ↔ Rive communicate.</p>
+  <div class="meta">
+    <span>Author: Monika Marczak</span>
+    <span>Updated: March 23, 2026</span>
+    <span>Status: Ready for Hichem to start</span>
+    <span>CC: Leszek, Taylor, Amine, Sami</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="toc">
+  <a href="#flow">User Flow</a>
+  <a href="#deliverables">Rive Deliverables</a>
+  <a href="#tiers">Tiers Detail</a>
+  <a href="#rive">Rive ↔ Code Protocol</a>
+  <a href="#figma">Figma Reference</a>
+  <a href="#hichem">Hichem's Q&A</a>
+  <a href="#status">Status Matrix</a>
+  <a href="#abtests">A/B Tests</a>
+  <a href="#deferred">Deferred</a>
+  <a href="#links">Links</a>
+</div>
+
+<div class="container">
+
+<!-- USER FLOW -->
+<section id="flow">
+  <h2>🔄 User Flow (Step by Step)</h2>
+
+  <p>This is the <strong>complete daily flow</strong> from the user's perspective. Each step maps to a specific Rive state.</p>
+
+  <div class="flow-v">
+
+    <div class="flow-v-step">
+      <div class="flow-v-line"><div class="flow-v-dot"></div><div class="flow-v-connector"></div></div>
+      <div class="flow-v-content">
+        <h4>Step 1 — User opens the app</h4>
+        <p>Home screen shows the <strong>Keystones section</strong>. At the top: a <strong>quest progress bar</strong> showing their quest streak (e.g., "Day 2 of 3"). Below: two keystone cards in their default "not completed" state.</p>
+      </div>
+    </div>
+
+    <div class="flow-v-step">
+      <div class="flow-v-line"><div class="flow-v-dot"></div><div class="flow-v-connector"></div></div>
+      <div class="flow-v-content">
+        <h4>Step 2 — User sees their 2 keystones</h4>
+        <p><strong>Two keystone cards</strong> are visible: Morning Routine + Evening Routine. Each shows a progress indicator (e.g., "0/5 habits completed").</p>
+        <p><strong>Edge case:</strong> If user has no habits in a routine → that card shows <strong>Daily Coaching</strong> (morning) or <strong>Night Coaching</strong> (evening) as a fallback. Same card layout, different illustration + title. The fallback is a single-action keystone (tap → coaching plays → marked complete).</p>
+      </div>
+    </div>
+
+    <div class="flow-v-step">
+      <div class="flow-v-line"><div class="flow-v-dot" style="border-color:var(--green)"></div><div class="flow-v-connector"></div></div>
+      <div class="flow-v-content active">
+        <h4>Step 3 — User completes habits in first keystone (e.g., Morning Routine)</h4>
+        <p>As each habit is completed, the <strong>progress bar animates</strong> on the keystone card (Rive: <code>progress</code> increments → animation plays). When all habits are done (<code>progress == total</code>), keystone transitions to <strong>"completed" state</strong> — Rive sets <code>finished = true</code>, completion animation plays. Impact on quest streak is registered (fire sticker is optional).</p>
+      </div>
+    </div>
+
+    <div class="flow-v-step">
+      <div class="flow-v-line"><div class="flow-v-dot" style="border-color:var(--green)"></div><div class="flow-v-connector"></div></div>
+      <div class="flow-v-content active">
+        <h4>Step 4 — User completes second keystone (Evening Routine)</h4>
+        <p>Same animation flow as Step 3. When this keystone also reaches <code>finished = true</code>, both keystones are now complete.</p>
+        <p><strong>This is the trigger for Tier 2.</strong> The day's quest streak is earned at this moment.</p>
+      </div>
+    </div>
+
+    <div class="flow-v-step">
+      <div class="flow-v-line"><div class="flow-v-dot gold"></div><div class="flow-v-connector"></div></div>
+      <div class="flow-v-content gold-c">
+        <h4>Step 5 — Golden Keystone appears (Tier 2)</h4>
+        <p>Once BOTH main keystones are <code>finished</code>, a <strong>Golden Keystone ("Continue Journey")</strong> is revealed with a <strong>reveal animation</strong>. This is a bonus action — tapping it takes the user to their current journey content. It does NOT affect the quest streak or progress bar.</p>
+        <p>After the Golden Keystone is completed, it moves to the end of the keystones list (visual reordering).</p>
+      </div>
+    </div>
+
+    <div class="flow-v-step">
+      <div class="flow-v-line"><div class="flow-v-dot green"></div><div class="flow-v-connector"></div></div>
+      <div class="flow-v-content green-c">
+        <h4>Step 6 — Quest progress updates (Tier 3)</h4>
+        <p>The <strong>quest progress bar</strong> above the keystones increments the quest streak count. If a milestone is hit (3 → 5 → 7 days), a <strong>full-screen celebration animation</strong> plays. This is the Tier 3 experience.</p>
+        <p><strong>Milestone values (3, 5, 7) come from CODE via Remote Config</strong> — do NOT hardcode them in Rive.</p>
+      </div>
+    </div>
+
+    <div class="flow-v-step">
+      <div class="flow-v-line"><div class="flow-v-dot"></div></div>
+      <div class="flow-v-content">
+        <h4>Step 7 — Next day</h4>
+        <p>Keystones reset to their default state. Progress bar shows updated quest streak count. The cycle continues until the next milestone.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>Compact Flow Diagram</h3>
+  <div class="flow">
+    <div class="flow-step">App Open<br><small style="color:var(--muted)">Home Screen</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step active">Complete<br>Keystone 1<br><small style="color:var(--muted)">Morning / Coaching</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step active">Complete<br>Keystone 2<br><small style="color:var(--muted)">Evening / Coaching</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step gold">Golden Keystone<br>Revealed<br><small style="color:var(--muted)">Continue Journey</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step" style="border-color:var(--green)">Quest Streak<br>+1 Day<br><small style="color:var(--muted)">Milestone check</small></div>
+  </div>
+</section>
+
+<!-- RIVE DELIVERABLES -->
+<section id="deliverables">
+  <h2>📦 Rive Deliverables — What Hichem Needs to Build</h2>
+
+  <p>This is the <strong>exact scope</strong> of what the production Rive file needs. Everything is based on <a href="https://editor.rive.app/file/keystones-prototype/2129333" target="_blank" style="color:var(--accent)">Leszek's prototype</a> as the starting point.</p>
+
+  <div class="deliverable-grid">
+    <div class="del-card">
+      <div class="del-num">1</div>
+      <h4>Individual Keystone Card</h4>
+      <p><strong>Source:</strong> Already in Leszek's prototype<br>
+      <strong>Task:</strong> Rebuild with production visuals from Figma. Keep the exact same view model logic (<code>total</code>, <code>progress</code>, <code>oldProgress</code>, <code>finished</code>).<br>
+      <strong>Animations:</strong> Progress fill + completion celebration<br>
+      <strong>Bindable:</strong> Illustration, title, colors (for multi-app)</p>
+    </div>
+
+    <div class="del-card">
+      <div class="del-num">2</div>
+      <h4>Golden Keystone Card (NEW)</h4>
+      <p><strong>Source:</strong> NOT in prototype — needs to be added<br>
+      <strong>Trigger:</strong> Appears when both main keystones have <code>finished = true</code><br>
+      <strong>Animations:</strong> Reveal animation (card appears), completion animation (after user taps and returns)<br>
+      <strong>View model:</strong> Needs own <code>visible</code> (BOOL, set by CODE) + <code>completed</code> (BOOL, set by CODE after user returns from journey)</p>
+    </div>
+
+    <div class="del-card">
+      <div class="del-num">3</div>
+      <h4>Quest Progress Bar</h4>
+      <p><strong>Source:</strong> Partially in prototype (total progress)<br>
+      <strong>Task:</strong> Connect to quest streak tracking. Shows "Day X of Y" where Y is the next milestone<br>
+      <strong>View model:</strong> <code>currentDay</code> (NUMBER, set by CODE), <code>targetDay</code> (NUMBER, set by CODE)<br>
+      <strong>Animations:</strong> Day increment animation when quest streak advances</p>
+    </div>
+
+    <div class="del-card">
+      <div class="del-num">4</div>
+      <h4>Milestone Celebration (NEW)</h4>
+      <p><strong>Source:</strong> NOT in prototype — needs to be added<br>
+      <strong>Trigger:</strong> When <code>currentDay == targetDay</code> (milestone reached)<br>
+      <strong>Animations:</strong> Full celebration animation (see Figma Tier 3 "Quest complete" screen)<br>
+      <strong>Note:</strong> Animation only at launch — NO star/currency rewards yet</p>
+    </div>
+
+    <div class="del-card">
+      <div class="del-num">5</div>
+      <h4>4 Illustrations (Bindable)</h4>
+      <p><strong>Per Taylor:</strong> Morning Routine, Evening Routine, Daily Coaching, Night Coaching<br>
+      <strong>Integration:</strong> Each illustration should be a bindable view model element so apps can swap them<br>
+      <strong>Used by:</strong> The keystone cards (deliverable #1) switch illustration based on which keystone type is shown</p>
+    </div>
+
+    <div class="del-card">
+      <div class="del-num">6</div>
+      <h4>Multi-App Color Bindings</h4>
+      <p><strong>Requirement:</strong> All colors used in cards, progress bars, and celebrations must be exposed as bindable parameters<br>
+      <strong>Reason:</strong> The same Rive file will be used across Fabulous, Lumiere, and other apps with different brand colors</p>
+    </div>
+  </div>
+
+  <div class="card warn">
+    <span class="card-label orange">Naming Convention — Critical</span>
+    <p>Leszek's prototype used spaces in view model names (e.g., <code>old progress</code>). For the production file, <strong>use <code>camelCase</code></strong> everywhere per the new Rive convention. E.g., <code>oldProgress</code>, <code>currentDay</code>, <code>targetDay</code>.</p>
+  </div>
+
+  <div class="card highlight">
+    <span class="card-label purple">Next Step</span>
+    <p><strong>Hichem + Leszek:</strong> Schedule a call to align on the exact view model fields for deliverables #2, #3, and #4 (Golden Keystone, Quest Progress, and Milestone Celebration). The protocol for #1 (individual keystones) is already confirmed from the prototype.</p>
+  </div>
+</section>
+
+<!-- TIERS DETAIL -->
+<section id="tiers">
+  <h2>📊 The Three Tiers</h2>
+
+  <div class="tier-grid">
+    <div class="tier-card">
+      <h4><span class="tier-badge t1">Tier 1</span> Individual Completion</h4>
+      <p style="font-size:0.9rem">Base experience. User sees two keystones. As habits are completed, progress animates on each card.</p>
+      <p style="font-size:0.85rem; color: var(--muted)"><strong>Figma states:</strong></p>
+      <ul style="font-size:0.85rem">
+        <li>Default (no progress)</li>
+        <li>Partial progress (habits completing)</li>
+        <li>One keystone fully completed</li>
+        <li>Both keystones completed</li>
+      </ul>
+      <p style="font-size:0.85rem"><strong>Also:</strong> Impact on Streak + Fire sticker (optional)</p>
+      <p style="font-size:0.85rem"><strong>Rive deliverable:</strong> #1</p>
+    </div>
+
+    <div class="tier-card">
+      <h4><span class="tier-badge t2">Tier 2</span> Golden Keystone</h4>
+      <p style="font-size:0.9rem">After both keystones completed → <strong>Golden Keystone ("Continue Journey")</strong> is revealed.</p>
+      <p style="font-size:0.85rem; color: var(--muted)"><strong>Figma states:</strong></p>
+      <ul style="font-size:0.85rem">
+        <li>Golden Keystone reveal</li>
+        <li>Golden Keystone completed</li>
+        <li>After completion → card moves to end</li>
+      </ul>
+      <p style="font-size:0.85rem"><strong>Key:</strong> Does NOT advance the progress bar. Streak is already counted at both-keystones-done.</p>
+      <p style="font-size:0.85rem"><strong>Rive deliverable:</strong> #2</p>
+    </div>
+
+    <div class="tier-card">
+      <h4><span class="tier-badge t3">Tier 3</span> Quest Milestones</h4>
+      <p style="font-size:0.9rem">Multi-day quest streak tracking. Progress bar shows days completed. Milestones trigger celebrations.</p>
+      <p style="font-size:0.85rem; color: var(--muted)"><strong>Figma states:</strong></p>
+      <ul style="font-size:0.85rem">
+        <li>Progress bar with day count</li>
+        <li>"Keystones Quest complete" celebration</li>
+        <li>Tier 3 design variants</li>
+      </ul>
+      <p style="font-size:0.85rem"><strong>Milestones:</strong> 3 → 5 → 7 days (configurable via RC, NOT hardcoded)</p>
+      <p style="font-size:0.85rem"><strong>Rive deliverables:</strong> #3 + #4</p>
+    </div>
+  </div>
+</section>
+
+<!-- RIVE <-> CODE PROTOCOL -->
+<section id="rive">
+  <h2>⚙️ Rive ↔ Code Communication Protocol</h2>
+
+  <p>This is based on <strong>Leszek's prototype</strong> (confirmed). The protocol for individual keystones is final. The Golden Keystone and Quest view models are proposed and need confirmation from the Hichem + Leszek call.</p>
+
+  <h3>1. Per-Keystone View Model (Confirmed)</h3>
+  <pre>
+// Each keystone card (Morning / Evening / Coaching fallback)
+keystoneViewModel {
+  total: NUMBER,        // CODE sets on load. Number of habits in this routine.
+  progress: NUMBER,     // CODE sets dynamically. Increments as habits complete.
+  oldProgress: NUMBER,  // RIVE sets after animation. CODE stores & restores on reload.
+  finished: BOOL        // RIVE sets when progress == total. CODE stores & restores.
+}</pre>
+
+  <div class="card ok">
+    <span class="card-label green">Animation protocol (from Leszek)</span>
+    <ol style="padding-left: 20px;">
+      <li><strong>CODE</strong> sets <code>progress</code> (e.g., 2 → 3)</li>
+      <li><strong>RIVE</strong> detects <code>progress != oldProgress</code> → plays progress animation</li>
+      <li>After animation, <strong>RIVE</strong> sets <code>oldProgress = progress</code></li>
+      <li><strong>CODE</strong> notices <code>oldProgress</code> change, stores value</li>
+      <li><strong>RIVE</strong> compares <code>progress</code> vs <code>total</code> — if equal, sets <code>finished = true</code></li>
+      <li><strong>CODE</strong> stores <code>finished</code> for reload persistence</li>
+    </ol>
+  </div>
+
+  <h3>2. Golden Keystone View Model (Proposed — Confirm with Leszek)</h3>
+  <pre>
+goldenKeystoneViewModel {
+  visible: BOOL,        // CODE sets when both main keystones finished
+  completed: BOOL       // CODE sets when user returns from journey
+}</pre>
+  <p>When <code>visible</code> goes true → Rive plays <strong>reveal animation</strong>. When <code>completed</code> goes true → Rive plays <strong>completion animation</strong>.</p>
+
+  <h3>3. Quest Progress View Model (Proposed — Confirm with Leszek)</h3>
+  <pre>
+questViewModel {
+  currentDay: NUMBER,   // CODE sets. Current quest streak day count.
+  targetDay: NUMBER,    // CODE sets from RC. Next milestone (e.g., 3, 5, or 7).
+  milestoneReached: BOOL // CODE sets when currentDay == targetDay.
+}</pre>
+  <p>When <code>milestoneReached</code> goes true → Rive plays <strong>celebration animation</strong>.</p>
+
+  <h3>Field Ownership Table</h3>
+  <table>
+    <tr>
+      <th>View Model</th>
+      <th>Field</th>
+      <th>Set By</th>
+      <th>Stored by Code?</th>
+    </tr>
+    <tr><td rowspan="4">Keystone</td><td><code>total</code></td><td>CODE</td><td>From config</td></tr>
+    <tr><td><code>progress</code></td><td>CODE</td><td>Yes</td></tr>
+    <tr><td><code>oldProgress</code></td><td>RIVE</td><td>Yes</td></tr>
+    <tr><td><code>finished</code></td><td>RIVE</td><td>Yes</td></tr>
+    <tr><td rowspan="2">Golden</td><td><code>visible</code></td><td>CODE</td><td>Yes</td></tr>
+    <tr><td><code>completed</code></td><td>CODE</td><td>Yes</td></tr>
+    <tr><td rowspan="3">Quest</td><td><code>currentDay</code></td><td>CODE</td><td>Yes</td></tr>
+    <tr><td><code>targetDay</code></td><td>CODE</td><td>From RC</td></tr>
+    <tr><td><code>milestoneReached</code></td><td>CODE</td><td>Yes</td></tr>
+  </table>
+</section>
+
+<!-- FIGMA -->
+<section id="figma">
+  <h2>📐 Figma Reference</h2>
+
+  <div class="figma-embed">
+    <iframe src="https://embed.figma.com/design/UVilUkVEzOqyOtAitG7MuV/Keystones-Actions?node-id=37-16673&embed-host=share" allowfullscreen></iframe>
+    <div class="caption">
+      Keystones Actions — All Tiers (Tier 1, Tier 2, Tier 3) with all states. This is the visual source of truth.<br>
+      <a class="figma-link" href="https://www.figma.com/design/UVilUkVEzOqyOtAitG7MuV/Keystones-Actions?node-id=37-16673" target="_blank">→ Open full Figma file</a>
+    </div>
+  </div>
+
+  <h3>What's in the Figma</h3>
+  <table>
+    <tr><th>Section</th><th>Content</th></tr>
+    <tr><td>Tier 1</td><td>Individual keystone cards in all states: default → partial progress → one completed → both completed. Also includes "Impact on Streak" and "Fire sticker as optional" annotations.</td></tr>
+    <tr><td>Tier 2</td><td>Golden Keystone reveal states: "When Tier 2 is completed" → "When Gold Keystone is completed" → card reposition. Shows the golden card design.</td></tr>
+    <tr><td>Tier 3</td><td>"When Tier 3 is completed" → "Tier 3 fully completed" (Quest complete celebration) → "Golden Keystones for 1 day" → Design variants → Size options. Also includes the Dune-style celebration animation reference and notes on visual/animation expectations.</td></tr>
+  </table>
+</section>
+
+<!-- HICHEM Q&A -->
+<section id="hichem">
+  <h2>💬 Answers to Hichem's Original Questions (Mar 11)</h2>
+
+  <div class="qa">
+    <div class="q">1. There are 2 main Keystones — Morning Routine & Evening Routine</div>
+    <div class="a"><p><strong>Correct.</strong> <span class="confirmed">Confirmed</span></p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">2. If user has no habits, show Daily Coaching as fallback — how does this look?</div>
+    <div class="a">
+      <p><span class="confirmed">Confirmed</span> Same card layout, different illustration + title. Four illustrations total: Morning Routine, Evening Routine, Daily Coaching, Night Coaching. The fallback is single-action: tap → coaching plays → marked complete. This is also an A/B test area (see Tests section).</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q">3. Once both completed → Golden Keystone ("Continue Journey") appears</div>
+    <div class="a"><p><strong>Correct.</strong> <span class="confirmed">Confirmed</span> Reveal animation plays. Takes user to journey content.</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">4. Quest/progress bar tracks quest streak across days</div>
+    <div class="a"><p><strong>Correct.</strong> <span class="confirmed">Confirmed</span></p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">5. Milestone 3→5→7 — does it loop?</div>
+    <div class="a"><p><span class="tbd">To Be Decided</span> Initial plan is to loop (reset to new 3→5→7 cycle). Values are configurable via RC — not hardcoded. Post-milestone behavior will be determined by data.</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">6. Milestone reached → celebration animation</div>
+    <div class="a"><p><strong>Correct.</strong> <span class="confirmed">Confirmed</span> Animation only at launch — no star/currency rewards yet.</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">7. Can I use Leszek's prototype as base?</div>
+    <div class="a"><p><strong>Yes.</strong> <span class="confirmed">Confirmed</span> Leszek: "please do use the same logic as I did in prototype."</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">8. Does prototype contain full logic?</div>
+    <div class="a"><p><strong>No.</strong> Prototype has individual keystones + total progress. Missing: Golden Keystone, Quest milestones, multi-app bindings. See <a href="#deliverables" style="color:var(--accent)">Deliverables section</a>.</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">9. Does Golden Keystone completion advance the progress bar?</div>
+    <div class="a"><p><strong>No.</strong> <span class="confirmed">Confirmed</span> Progress bar advances when both main keystones are complete. Golden Keystone is a bonus — no quest streak impact.</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">10. Recreate visuals in Rive from Figma</div>
+    <div class="a"><p><strong>Correct.</strong> <span class="confirmed">Confirmed</span> Figma node <code>37:16673</code> is the visual source of truth.</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">11. Rive includes: keystone completion + golden reveal + milestone celebration</div>
+    <div class="a"><p><strong>Correct list.</strong> <span class="confirmed">Confirmed</span> All three animation types needed. See <a href="#deliverables" style="color:var(--accent)">Deliverables #1, #2, #4</a>.</p></div>
+  </div>
+
+  <div class="qa">
+    <div class="q">12. Colors and illustrations via bindings for multi-app</div>
+    <div class="a"><p><strong>Correct.</strong> <span class="confirmed">Confirmed</span> See <a href="#deliverables" style="color:var(--accent)">Deliverables #5, #6</a>.</p></div>
+  </div>
+</section>
+
+<!-- STATUS MATRIX -->
+<section id="status">
+  <h2>📋 Status Matrix — What's Finalised vs. TBD</h2>
+  <table>
+    <tr><th>Aspect</th><th>Status</th><th>Defined In</th></tr>
+    <tr><td>2 main keystones (Morning + Evening)</td><td><span class="confirmed">Finalised</span></td><td>Product agreement + Figma</td></tr>
+    <tr><td>Daily Coaching / Night Coaching fallback</td><td><span class="confirmed">Finalised</span></td><td>Product agreement + RC config</td></tr>
+    <tr><td>Golden Keystone at Tier 2</td><td><span class="confirmed">Finalised</span></td><td>Figma Tier 2 designs</td></tr>
+    <tr><td>Quest milestones 3→5→7</td><td><span class="confirmed">Finalised</span> (experimentable)</td><td>Product agreement, configurable via RC</td></tr>
+    <tr><td>Rive view model — individual keystones</td><td><span class="confirmed">Finalised</span></td><td>Leszek's prototype</td></tr>
+    <tr><td>Rive view model — Golden + Quest</td><td><span class="tbd">Proposed — Needs Leszek call</span></td><td>This document (proposed above)</td></tr>
+    <tr><td>Visual design (all tiers)</td><td><span class="confirmed">Finalised</span></td><td>Figma node 37:16673</td></tr>
+    <tr><td>Post-7-day milestone behavior</td><td><span class="tbd">TBD — A/B test</span></td><td>To be decided by data</td></tr>
+    <tr><td>Rewards (stars/currency)</td><td><span class="deferred">Deferred</span></td><td>Later phase</td></tr>
+    <tr><td>Sanctuary / Worldbuilding integration</td><td><span class="deferred">Deferred</span></td><td>Later phase</td></tr>
+  </table>
+</section>
+
+<!-- A/B TESTS -->
+<section id="abtests">
+  <h2>🧪 Planned A/B Tests</h2>
+
+  <div class="card warn">
+    <span class="card-label orange">Test 1 — Golden Keystone Content</span>
+    <p><strong>Control:</strong> Golden Keystone → "Continue Journey" (current spec)<br>
+    <strong>Variant:</strong> Golden Keystone → Daily Coaching<br>
+    <strong>Rive impact:</strong> None. Destination is handled by CODE (deeplink). Animation stays the same.</p>
+  </div>
+
+  <div class="card warn">
+    <span class="card-label orange">Test 2 — Fallback: Coaching vs. Force Routine Building</span>
+    <p><strong>Control:</strong> No habits → show coaching keystone<br>
+    <strong>Variant:</strong> No habits → show "Build Your Routine" prompt<br>
+    <strong>Rive impact:</strong> Minimal — different illustration binding + title. Mechanics unchanged.</p>
+  </div>
+
+  <div class="card">
+    <span class="card-label purple">Milestone Values</span>
+    <p>3→5→7 are starting values. Configurable via RC. Rive should NOT hardcode — values come from CODE.</p>
+  </div>
+</section>
+
+<!-- DEFERRED -->
+<section id="deferred">
+  <h2>⏳ Explicitly Deferred (Do NOT Build)</h2>
+
+  <div class="card" style="border-left: 4px solid var(--red);">
+    <span class="card-label red">Not in Initial Launch</span>
+    <ul>
+      <li><strong>Star / Currency Rewards</strong> — celebration animation only, no stars</li>
+      <li><strong>Sanctuary / Worldbuilding integration</strong> — the keystones → stars → sanctuary loop is planned but deferred</li>
+      <li><strong>Advanced quest types</strong> — multi-quest chains, special events</li>
+    </ul>
+    <p><strong>Scope for launch:</strong> Tier 1 + Tier 2 + Tier 3 with animation-only celebrations. Keep it clean.</p>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section id="links">
+  <h2>🔗 Links & Resources</h2>
+  <table>
+    <tr><th>Resource</th><th>Link</th></tr>
+    <tr><td>Figma — Keystones Actions (all tiers)</td><td><a href="https://www.figma.com/design/UVilUkVEzOqyOtAitG7MuV/Keystones-Actions?node-id=37-16673" target="_blank" style="color:var(--accent)">Open in Figma</a></td></tr>
+    <tr><td>Rive Prototype (Leszek)</td><td><a href="https://editor.rive.app/file/keystones-prototype/2129333" target="_blank" style="color:var(--accent)">Open in Rive</a></td></tr>
+    <tr><td>Trello Card</td><td><a href="https://trello.com/c/T7rj97KU/3865-keystone-actions-completion-motivation" target="_blank" style="color:var(--accent)">Open in Trello</a></td></tr>
+    <tr><td>RC Setup (GitHub)</td><td><a href="https://github.com/thefabulous/test-cases/blob/2000f8fac7af5df9f5be44a5e9a09a529144f3bb/_temp/keystones.md" target="_blank" style="color:var(--accent)">View on GitHub</a></td></tr>
+    <tr><td>Prototype Video</td><td><a href="https://trello.com/1/cards/65523d56f3be4b02ababf9ca/attachments/6943cf7b63d8bd40a831d5c8/download/keystones_protytpe.mp4" target="_blank" style="color:var(--accent)">Download MP4</a></td></tr>
+    <tr><td>Slack Thread</td><td><a href="https://thefab.slack.com/archives/C0AK2AF35EK/p1773219897230469" target="_blank" style="color:var(--accent)">Open in Slack</a></td></tr>
+  </table>
+</section>
+
+</div>
+
+<div class="footer">
+  <p>Keystone Actions Spec — Updated March 23, 2026 — Monika Marczak</p>
+  <p style="margin-top:6px">Context: Slack thread, Figma, Trello, Rive Prototype, RC Config</p>
+</div>
+
+</body>
+</html>
